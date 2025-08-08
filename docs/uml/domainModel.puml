@@ -1,0 +1,25 @@
+@startuml
+
+object Player
+object SchermataIniziale
+object SchermataGioco
+object ContatoreMosse
+
+
+
+
+Player "1" --> "1" SchermataIniziale : Visualizza
+Player "1" --> "1" SchermataGioco : Visualizza
+Player "1" --> "1" ContatoreMosse : Visualizza
+Player "1" --> "10" Pezzo : Muove
+Player "1" --> "1" Undo : Richiede
+Player "1" --> "1" Reset : Richiede
+Player "1" --> "1" Undo : Richiede
+Player "1" --> "1" BestMove : Richiede
+Player "1" --> "1" Undo : Richiede
+Player "1" --> "1" Undo : Richiede
+
+
+
+
+@enduml

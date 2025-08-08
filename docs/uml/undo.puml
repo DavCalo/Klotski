@@ -1,0 +1,33 @@
+@startuml
+
+!define METADATA
+!define STYLE_BLUEISH
+
+title Board Class - Undo Method
+
+actor User
+participant Board
+participant Move
+participant Piece
+
+User -> Board: undo()
+activate Board
+
+Board -> Board: moves.empty()
+alt moves not empty
+  Board -> Board: moves.pop()
+  activate Move
+  Board -> Move: getPiece()
+  activate Piece
+  Piece -> Move: move(opposite)
+  deactivate Piece
+  deactivate Move
+  Board -> User: true
+else moves empty
+  Board -> User: false
+end
+
+deactivate Board
+User <- Board: response (true/false)
+
+@enduml

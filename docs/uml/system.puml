@@ -1,0 +1,60 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+title System Sequence Diagram
+
+actor Player
+participant Game
+
+autonumber
+
+Game --> Player: mostra la schermata iniziale
+autonumber 10
+alt click su [Nuova partita]
+    Player -> Game: nuova partita
+else click su [Riprendi partita]
+    Player -> Game: riprendi partita
+end
+Game -> Player: Mostra schermata di gioco
+
+autonumber 20
+alt click +drag su un pezzo
+    Player -> Game: muovi(pezzo, direzione)
+    alt mossa invalida
+        Game -> Player: alert "Cannot move"
+    else else
+        Game -> Player: aggiorna board
+    end
+    opt mossa vincente
+         Game -> Player: animazione
+    end
+
+
+autonumber 30
+else Nuova configurazione
+    Player -> Game: Configurazione x
+    Game -> Player: Mostra nuova configurazione
+
+autonumber 40
+else undo
+    Player -> Game: Annulla ultima mossa
+    Game -> Player: Aggiorna board
+    Game -> Player: Aggiorna contatore
+autonumber 50
+else reset
+    Player -> Game: Reset
+    Game -> Player: Mostra configurazione iniziale
+    Game -> Player: azzera contatore
+autonumber 70
+else Best move
+    Player -> Game: Best move
+    Game -> Player: aggiorna board con mossa migliore
+autonumber 80
+else Pause
+    Player -> Game: Pause
+    Game -> Player: Salva configurazione
+    Game -> Player: Mostra schermata iniziale
+end
+
+
+@enduml

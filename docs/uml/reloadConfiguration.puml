@@ -1,0 +1,19 @@
+@startuml
+
+title GameUI::reloadConfiguration Sequence Diagram
+
+actor User
+participant GameUI
+participant BoardUI
+
+User -> GameUI: Clicks on configuration button
+GameUI -> GameUI: Set startConfig with new configuration
+GameUI -> BoardUI: Create new BoardUI with config
+GameUI -> GameUI: Call replaceBoard with new BoardUI
+GameUI -> BoardUI: Attach MovedPieceListener
+GameUI -> GameUI: Call reloadCounter
+GameUI -> GameUI: Enable/Disable undoButton
+GameUI -> GameUI: Show GAME panel
+GameUI -> BoardUI: Draw new BoardUI
+
+@enduml

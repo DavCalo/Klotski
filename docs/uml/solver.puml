@@ -1,0 +1,391 @@
+@startuml
+
+!define METADATA
+!define STYLE_BLUEISH
+
+title Solver Class - bestMove() and findSolutions() Methods
+
+actor User
+participant Solver
+participant SolverBoard
+participant HashSet
+participant Vector
+participant List
+participant HashMap
+
+User -> Solver: bestMove(config)
+activate Solver
+
+Solver -> HashMap: get(config)
+activate HashMap
+Solver <-- HashMap: ret
+deactivate HashMap
+
+alt ret is null
+  Solver -> Solver: findSolutions(config)
+  activate Solver
+  Solver -> SolverBoard: SolverBoard(config)
+  activate SolverBoard
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: lastLevel
+  deactivate SolverBoard
+
+  SolverBoard -> HashSet: contains(b2)
+  activate HashSet
+  HashSet <-- HashSet: false
+  deactivate HashSet
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: false
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: false
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: false
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: false
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: false
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: false
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: false
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+
+  SolverBoard -> SolverBoard: possibleMoves()
+  activate SolverBoard
+  SolverBoard <-- SolverBoard: pm2
+  deactivate SolverBoard
+
+  SolverBoard -> List: add(b2)
+  activate List
+  List --> SolverBoard
+  deactivate List
+
+  SolverBoard -> HashSet: add(b2)
+  activate HashSet
+  HashSet <-- HashSet: true
+  deactivate HashSet
+  end
+
+SolverBoard -> System: println("Elapsed time: ... ms")
+activate System
+SolverBoard -> SolverBoard: getPrevious()
+activate SolverBoard
+SolverBoard <-- SolverBoard: b
+SolverBoard -> SolverBoard: getConfiguration()
+activate SolverBoard
+SolverBoard --> Solver: ret
+deactivate SolverBoard
+Solver -> HashMap: put(b.getConfiguration(), prevoius.getMove())
+activate HashMap
+HashMap --> Solver:
+deactivate HashMap
+
+SolverBoard -> SolverBoard: getPrevious()
+activate SolverBoard
+SolverBoard <-- SolverBoard: b
+SolverBoard -> SolverBoard: getConfiguration()
+activate SolverBoard
+SolverBoard --> Solver: ret
+deactivate SolverBoard
+Solver -> HashMap: put(b.getConfiguration(), prevoius.getMove())
+activate HashMap
+HashMap --> Solver:
+deactivate HashMap
+
+SolverBoard -> SolverBoard: getPrevious()
+activate SolverBoard
+SolverBoard <-- SolverBoard: b
+SolverBoard -> SolverBoard: getConfiguration()
+activate SolverBoard
+SolverBoard --> Solver: ret
+deactivate SolverBoard
+Solver -> HashMap: put(b.getConfiguration(), prevoius.getMove())
+activate HashMap
+HashMap --> Solver:
+deactivate HashMap
+
+User <-- Solver: ret
+deactivate Solver
+
+@enduml

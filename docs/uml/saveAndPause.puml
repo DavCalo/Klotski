@@ -1,0 +1,5 @@
+@startuml
+GameUI -> GameUI: saveAndPause()
+GameUI -> BoardUI: save()
+GameUI --> GameUI: Pause game
+@enduml

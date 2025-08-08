@@ -1,0 +1,29 @@
+@startuml
+'https://plantuml.com/use-case-diagram
+
+(Start: avvia il gioco) as (start)
+(Scelta della configurazione di partenza) as (config)
+(Play: muove i pezzi della board) as (play)
+(Vince quando il pezzo grade arriva in posizione) as (win)
+(Annulla l'ultima mossa) as (undo)
+(Ricomincia la partita) as (reset)
+(Salva lo stato attuale) as (pause)
+(Carica lo stato salvato) as (load)
+(Ottiene il suggerimento della mossa migliore) as (bestmove)
+
+Player -up-> (start)
+Player -up-> (config)
+Player -up-> (play)
+Player -up-> (win)
+Player -down-> (undo)
+Player -down-> (reset)
+Player -down-> (pause)
+Player -down-> (load)
+Player --> (bestmove)
+
+
+
+
+
+
+@enduml

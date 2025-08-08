@@ -1,0 +1,24 @@
+@startuml
+title Solver - bestMove Sequence Diagram
+
+participant GameUI
+participant Solver
+database Database
+
+GameUI -> Solver: bestMove(config: String)
+Solver -> Database: get(config)
+activate Solver
+activate Database
+Database --> Solver: ret
+alt ret is null
+    Solver -> Solver: findSolutions(config)
+    Solver -> Database: get(config)
+    activate Database
+    Database --> Solver: ret
+else ret is not null
+    Solver --> GameUI: ret
+end
+
+deactivate Solver
+deactivate Database
+@enduml

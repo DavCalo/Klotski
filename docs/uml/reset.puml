@@ -1,0 +1,22 @@
+@startuml
+title GameUI - reset Sequence Diagram
+
+participant GameUI
+participant BoardUI
+participant Board
+
+GameUI -> GameUI: reset()
+GameUI -> BoardUI: reloadConfiguration(startConfig)
+activate GameUI
+activate BoardUI
+GameUI -> BoardUI: getBoard()
+BoardUI -> Board: reset()
+activate Board
+Board --> BoardUI
+BoardUI --> GameUI
+GameUI -> GameUI: reloadCounter()
+GameUI -> GameUI: undoButton.setEnabled(false)
+deactivate BoardUI
+deactivate Board
+deactivate GameUI
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+
+skinparam monochrome true
+
+actor User
+participant GameUI
+participant BoardUI
+participant Board
+participant FileInputStream
+participant ObjectInputStream
+
+User -> GameUI: Clicks on "Load" button
+GameUI -> GameUI: load()
+GameUI -> FileInputStream: Create new instance
+GameUI -> ObjectInputStream: Create new instance
+GameUI -> FileInputStream: Call read method
+FileInputStream -> ObjectInputStream: Forward file input stream
+ObjectInputStream -> Board: Deserialize object
+GameUI -> BoardUI: Create new instance with deserialized board
+GameUI -> BoardUI: Replace current BoardUI
+GameUI -> GameUI: Show "GAME" panel
+GameUI -> GameUI: Reload counter
+GameUI -> GameUI: Disable undo button if necessary
+
+@enduml
